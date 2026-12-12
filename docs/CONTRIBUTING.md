@@ -57,6 +57,8 @@ Pages deploys the `dist/` artifact from the `Deploy to GitHub Pages` workflow. T
 
 Bump the `?v=` query on assets only if you see stale caching, and keep it consistent with the deployment.
 
+The `E2E` workflow is manual-only to save free-tier minutes: trigger it from the Actions tab (`gh workflow run e2e.yml`) before a release. It fans out to one job per browser with 4 Playwright workers each; the Deploy workflow still publishes automatically on push.
+
 ## Screenshots
 
 `npm run shots` writes full-page screenshots to `shots/`, which is gitignored. It expects a preview server on port 4173, so run `npm run preview` in another terminal, or let the Playwright suite start one first.

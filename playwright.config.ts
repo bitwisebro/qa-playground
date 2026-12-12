@@ -15,7 +15,9 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  // GitHub's ubuntu-latest runners expose 4 vCPUs. The workflow splits browsers
+  // into separate jobs, so each job can use all of them.
+  workers: process.env.CI ? 4 : undefined,
   reporter: process.env.CI
     ? [['list'], ['html', { open: 'never' }]]
     : [['list']],
