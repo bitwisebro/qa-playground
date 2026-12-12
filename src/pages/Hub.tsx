@@ -96,9 +96,6 @@ export function Hub() {
                       <h4 className="module-title">
                         <Link to={entry.path}>{entry.title}</Link>
                       </h4>
-                      <span className="module-status">
-                        <span className="badge badge-ready">Ready</span>
-                      </span>
                       <p className="module-summary">{entry.summary}</p>
                       <div className="module-meta">
                         {entry.skills.map((skill) => (

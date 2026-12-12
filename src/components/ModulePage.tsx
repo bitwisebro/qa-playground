@@ -39,7 +39,6 @@ export function ModulePage({
 
       <div className="module-head">
         <h1>{title}</h1>
-        <span className="badge badge-ready">Ready</span>
       </div>
       <p className="module-intro">{summary}</p>
 

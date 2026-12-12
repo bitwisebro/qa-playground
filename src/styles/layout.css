@@ -268,8 +268,8 @@
 
 .module-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space-1) var(--space-4);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
   padding-block: var(--space-3);
   border-bottom: 1px solid var(--line);
 }
@@ -305,25 +305,6 @@
   flex-wrap: wrap;
   gap: 0.3rem;
   margin-top: var(--space-1);
-}
-
-.module-status {
-  grid-row: 1;
-  grid-column: 2;
-  justify-self: end;
-  align-self: start;
-}
-
-@media (max-width: 560px) {
-  .module-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .module-status {
-    grid-row: auto;
-    grid-column: 1;
-    justify-self: start;
-  }
 }
 
 /* ---------- meta bits ---------- */

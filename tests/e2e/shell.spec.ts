@@ -8,7 +8,7 @@ test.describe('shell and navigation', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'QA Playground' })).toBeVisible()
     await expect(page.locator('[data-testid^="module-"]')).toHaveCount(15)
     await expect(page.getByTestId('module-forms')).toContainText('Forms Lab')
-    await expect(page.getByTestId('module-forms')).toContainText('Ready')
+    await expect(page.getByTestId('module-forms')).toContainText('custom validation')
   })
 
   test('navigates to the forms lab and back to the overview', async ({ page }) => {
