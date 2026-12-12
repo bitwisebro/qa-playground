@@ -4,6 +4,8 @@ test-results/
 playwright-report/
 blob-report/
 shots/
+preview.log
+preview.err
 .DS_Store
 *.local
 .env
