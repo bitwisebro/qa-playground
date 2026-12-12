@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>QA Playground</title>
+    <script>
+      /*
+        GitHub Pages has no rewrite rules. A hard refresh on a client route such
+        as /QAPlayground/modules/forms lands here with a 404 status, so park the
+        requested URL and hand control back to the app shell, which restores it.
+      */
+      ;(function () {
+        try {
+          sessionStorage.setItem(
+            'qap:spa-redirect',
+            location.origin + location.pathname + location.search + location.hash,
+          )
+        } catch (error) {
+          /* storage can be blocked, in which case the app still loads at its root */
+        }
+        location.replace('/QAPlayground/')
+      })()
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to <a href="/QAPlayground/">QA Playground</a>.</p>
+  </body>
+</html>

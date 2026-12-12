@@ -1,0 +1,85 @@
+/* Design tokens. One restrained accent, warm neutral surfaces, no decorations. */
+
+:root {
+  color-scheme: light;
+
+  --bg: #fbfaf7;
+  --bg-raised: #ffffff;
+  --bg-sunken: #f2f0eb;
+  --ink: #1b1d1f;
+  --ink-muted: #575b5e;
+  --ink-faint: #6f7376;
+  --line: #dedad3;
+  --line-strong: #c2bdb3;
+
+  --accent: #14655c;
+  --accent-strong: #0d4e47;
+  --accent-hover: #0d4e47;
+  --accent-ink: #ffffff;
+  --accent-wash: #e6f0ee;
+
+  --danger: #9e241c;
+  --danger-wash: #fbebe9;
+  --success: #1a6238;
+  --success-wash: #e7f1ea;
+  --warn: #745000;
+  --warn-wash: #fbf1da;
+
+  --font-ui: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2.125rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 999px;
+
+  --shadow-pop: 0 10px 28px -18px rgba(20, 25, 28, 0.45);
+  --ring: 0 0 0 3px rgba(20, 101, 92, 0.28);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #15171a;
+  --bg-raised: #1c1f22;
+  --bg-sunken: #111315;
+  --ink: #e9e7e2;
+  --ink-muted: #a9aeb2;
+  --ink-faint: #92979b;
+  --line: #2e3236;
+  --line-strong: #41464a;
+
+  --accent: #6fbfb2;
+  --accent-strong: #9ad8ce;
+  --accent-hover: #86cdc1;
+  --accent-ink: #0e1f1d;
+  --accent-wash: #1a2b29;
+
+  --danger: #f0908a;
+  --danger-wash: #2b1c1b;
+  --success: #82c99f;
+  --success-wash: #16261c;
+  --warn: #e2b75f;
+  --warn-wash: #2a2416;
+
+  --shadow-pop: 0 10px 28px -16px rgba(0, 0, 0, 0.7);
+  --ring: 0 0 0 3px rgba(111, 191, 178, 0.35);
+}
