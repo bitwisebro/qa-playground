@@ -7,7 +7,7 @@ import { Hub } from './pages/Hub'
 import { NotFound } from './pages/NotFound'
 import { FormsLab } from './modules/forms/FormsLab'
 
-/** '/QAPlayground/' in production, '/QAPlayground/' in dev too. Never a bare '/'. */
+/** '/qa-playground/' in production, '/qa-playground/' in dev too. Never a bare '/'. */
 const BASENAME = import.meta.env.BASE_URL.replace(/\/+$/, '')
 
 export function App() {

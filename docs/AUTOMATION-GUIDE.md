@@ -6,11 +6,11 @@ Everything here is written from the point of view of a test author. If a claim o
 
 | Target | URL | Notes |
 | --- | --- | --- |
-| Dev server | `http://localhost:5173/QAPlayground/` | Hot reload, not used by the suite |
-| Preview | `http://127.0.0.1:4173/QAPlayground/` | Production build, what the suite runs against |
-| Live | `https://bitwisebro.github.io/QAPlayground/` | Deployed artifact |
+| Dev server | `http://localhost:5173/qa-playground/` | Hot reload, not used by the suite |
+| Preview | `http://127.0.0.1:4173/qa-playground/` | Production build, what the suite runs against |
+| Live | `https://bitwisebro.github.io/qa-playground/` | Deployed artifact |
 
-The `/QAPlayground/` segment is part of every route. `http://127.0.0.1:4173/` alone is a 404.
+The `/qa-playground/` segment is part of every route. `http://127.0.0.1:4173/` alone is a 404.
 
 ## Selector strategy
 
@@ -122,12 +122,12 @@ export class FormsPage {
 }
 ```
 
-Note that `baseURL` already ends with `/QAPlayground/`, so a route is passed without a leading slash. `page.goto('/modules/forms')` would drop the prefix and hit the site root.
+Note that `baseURL` already ends with `/qa-playground/`, so a route is passed without a leading slash. `page.goto('/modules/forms')` would drop the prefix and hit the site root.
 
 ## Selenium
 
 ```java
-driver.get("https://bitwisebro.github.io/QAPlayground/modules/forms");
+driver.get("https://bitwisebro.github.io/qa-playground/modules/forms");
 
 WebElement email = driver.findElement(By.cssSelector("[data-testid='field-email']"));
 email.sendKeys("not-an-email");

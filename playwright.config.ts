@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
 const PORT = 4173
-const LOCAL_BASE_URL = `http://127.0.0.1:${PORT}/QAPlayground/`
+const LOCAL_BASE_URL = `http://127.0.0.1:${PORT}/qa-playground/`
 
 /**
  * Tests run against the production build, not the dev server, so a build-only

@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 
-/** Route relative to the app root. baseURL already ends with /QAPlayground/. */
+/** Route relative to the app root. baseURL already ends with /qa-playground/. */
 export const ROUTES = {
   hub: './',
   forms: 'modules/forms',

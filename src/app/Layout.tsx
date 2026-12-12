@@ -82,7 +82,7 @@ export function Layout() {
             you submit stays in this browser.
           </p>
           <div className="footer-actions">
-            <a href="https://github.com/bitwisebro/QAPlayground">Source</a>
+            <a href="https://github.com/bitwisebro/qa-playground">Source</a>
             <button
               type="button"
               className="btn btn-quiet"

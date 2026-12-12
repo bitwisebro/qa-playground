@@ -47,8 +47,8 @@ Before opening a pull request, confirm:
 
 Pages deploys the `dist/` artifact from the `Deploy to GitHub Pages` workflow. Three things are easy to break:
 
-1. **The base path.** `vite.config.ts` sets `base: '/QAPlayground/'`. Absolute asset paths and hardcoded `/` links will work in dev and break live.
-2. **Deep links.** `public/404.html` forwards unknown paths back to the app when a hard refresh lands outside `/QAPlayground/`. Its script hardcodes the base path. Change both together.
+1. **The base path.** `vite.config.ts` sets `base: '/qa-playground/'`. Absolute asset paths and hardcoded `/` links will work in dev and break live.
+2. **Deep links.** `public/404.html` forwards unknown paths back to the app when a hard refresh lands outside `/qa-playground/`. Its script hardcodes the base path. Change both together.
 3. **The Pages source.** In repository settings, Pages must build from GitHub Actions. Branch deployment would publish source files instead of the bundle, and the app would not boot.
 
 Bump the `?v=` query on assets only if you see stale caching, and keep it consistent with the deployment.

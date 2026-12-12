@@ -31,7 +31,7 @@ jobs:
       - name: Run smoke subset against the deployed site
         run: npx playwright test --grep @smoke --project=chromium
         env:
-          PLAYWRIGHT_BASE_URL: https://bitwisebro.github.io/QAPlayground/
+          PLAYWRIGHT_BASE_URL: https://bitwisebro.github.io/qa-playground/
 
       - name: Upload report
         if: always()

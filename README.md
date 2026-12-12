@@ -2,7 +2,7 @@
 
 A static site for practising test automation. Selectors are stable, delays are declared, data is seeded, and one call resets everything.
 
-Live: <https://bitwisebro.github.io/QAPlayground/>
+Live: <https://bitwisebro.github.io/qa-playground/>
 
 ## Status
 
@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-The dev server is at <http://localhost:5173/QAPlayground/>. The `/QAPlayground/` prefix is deliberate: dev, preview and production all use the same base path, so a path bug cannot hide until deploy.
+The dev server is at <http://localhost:5173/qa-playground/>. The `/qa-playground/` prefix is deliberate: dev, preview and production all use the same base path, so a path bug cannot hide until deploy.
 
 Requires Node 20.19 or newer.
 
@@ -49,7 +49,7 @@ Install browsers once with `npx playwright install chromium`. CI installs Chromi
 
 GitHub Pages, deployed from GitHub Actions using the built `dist/` artifact. The site is not served from the repository root, because the root holds source, not build output.
 
-- `base` is `/QAPlayground/` and all asset URLs are relative to it.
+- `base` is `/qa-playground/` and all asset URLs are relative to it.
 - `public/404.html` forwards deep links back to the app, which restores the path. This is required because Pages has no rewrite rules and the app uses client-side routing.
 - The Pages source setting must be **GitHub Actions**, not a branch.
 

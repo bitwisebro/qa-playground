@@ -8,7 +8,7 @@
     <script>
       /*
         GitHub Pages has no rewrite rules. A hard refresh on a client route such
-        as /QAPlayground/modules/forms lands here with a 404 status, so park the
+        as /qa-playground/modules/forms lands here with a 404 status, so park the
         requested URL and hand control back to the app shell, which restores it.
       */
       ;(function () {
@@ -20,11 +20,11 @@
         } catch (error) {
           /* storage can be blocked, in which case the app still loads at its root */
         }
-        location.replace('/QAPlayground/')
+        location.replace('/qa-playground/')
       })()
     </script>
   </head>
   <body>
-    <p>Redirecting to <a href="/QAPlayground/">QA Playground</a>.</p>
+    <p>Redirecting to <a href="/qa-playground/">QA Playground</a>.</p>
   </body>
 </html>

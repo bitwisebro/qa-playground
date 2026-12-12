@@ -1,7 +1,7 @@
 import { chromium } from '@playwright/test'
 import { mkdir } from 'node:fs/promises'
 
-const BASE = 'http://127.0.0.1:4173/QAPlayground/'
+const BASE = 'http://127.0.0.1:4173/qa-playground/'
 const OUT = process.env.SHOT_DIR ?? 'shots'
 
 const viewports = [

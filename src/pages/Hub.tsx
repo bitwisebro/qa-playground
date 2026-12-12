@@ -136,7 +136,7 @@ npm run test:e2e`}</code>
             </pre>
             <div className="panel-foot">
               <span className="small muted">
-                Dev server at <code>localhost:5173/QAPlayground/</code>. Playwright runs
+                Dev server at <code>localhost:5173/qa-playground/</code>. Playwright runs
                 against the production build on port 4173.
               </span>
             </div>
