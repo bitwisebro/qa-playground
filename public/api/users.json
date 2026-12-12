@@ -1,0 +1,35 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Ada Lovelace",
+      "email": "ada@example.com",
+      "role": "admin"
+    },
+    {
+      "id": 2,
+      "name": "Grace Hopper",
+      "email": "grace@example.com",
+      "role": "member"
+    },
+    {
+      "id": 3,
+      "name": "Alan Turing",
+      "email": "alan@example.com",
+      "role": "member"
+    },
+    {
+      "id": 4,
+      "name": "Katherine Johnson",
+      "email": "katherine@example.com",
+      "role": "analyst"
+    },
+    {
+      "id": 5,
+      "name": "Edsger Dijkstra",
+      "email": "edsger@example.com",
+      "role": "member"
+    }
+  ],
+  "count": 5
+}

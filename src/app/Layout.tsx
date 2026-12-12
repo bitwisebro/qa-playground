@@ -6,6 +6,7 @@ import { useTheme } from './theme'
 const NAV_ITEMS = [
   { to: '/', label: 'Overview', end: true },
   { to: '/modules/forms', label: 'Forms Lab', end: false },
+  { to: '/challenges', label: 'Challenges', end: false },
   { to: '/about', label: 'About', end: false },
 ]
 

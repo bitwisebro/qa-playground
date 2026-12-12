@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { ModulePage, type ContractRow } from '../../components/ModulePage'
 import { readData, writeData } from '../../core/storage'
-import { FORMS_CHALLENGES } from './challenges'
 import {
   EMPTY_VALUES,
   LIMITS,
@@ -25,6 +24,39 @@ interface Submission {
   subject: string
   message: string
 }
+
+const CONTRACT: ContractRow[] = [
+  {
+    subject: 'Name',
+    rule: 'Required, 2 to 40 characters after trimming',
+    expected: 'Enter your name. / Name must be at least 2 characters.',
+  },
+  {
+    subject: 'Email',
+    rule: 'Required, valid address, 120 characters or fewer',
+    expected: 'Enter an email address. / Enter a valid email address, such as name@example.com.',
+  },
+  {
+    subject: 'Message',
+    rule: 'Required, 10 to 400 characters after trimming',
+    expected: 'Enter a message. / Message must be at least 10 characters.',
+  },
+  {
+    subject: 'Terms',
+    rule: 'Must be checked',
+    expected: 'Accept the terms to submit the form.',
+  },
+  {
+    subject: 'Error rendering',
+    rule: 'App messages, never browser tooltips',
+    expected: 'The form uses noValidate and sets aria-invalid="true" on each invalid control.',
+  },
+  {
+    subject: 'Recent submissions',
+    rule: 'Newest first, capped at five, persisted in this browser',
+    expected: 'qap:data:forms-submissions holds at most five entries.',
+  },
+]
 
 function isSubmission(value: unknown): value is Submission {
   if (typeof value !== 'object' || value === null) return false
@@ -122,21 +154,12 @@ export function FormsLab() {
   const messageOver = values.message.length > LIMITS.messageMax
 
   return (
-    <>
-      <p className="small">
-        <Link to="/">All modules</Link>
-      </p>
-
-      <div className="module-head">
-        <h1>Forms Lab</h1>
-        <span className="badge badge-ready">Ready</span>
-      </div>
-      <p className="module-intro">
-        A contact form with client-side validation. Errors are rendered by the app,
-        never by the browser, so the messages are stable and assertable. Submissions
-        are capped at five and stored in this browser.
-      </p>
-
+    <ModulePage
+      slug="forms"
+      title="Forms Lab"
+      summary="A contact form with client-side validation. Errors are rendered by the app, never by the browser, so the messages are stable and assertable. Submissions are capped at five and stored in this browser."
+      contract={CONTRACT}
+    >
       <div className="form-layout">
         <div>
           {success !== null && (
@@ -387,83 +410,6 @@ export function FormsLab() {
           </section>
         </aside>
       </div>
-
-      <section className="section" aria-labelledby="contract-heading">
-        <div className="section-head">
-          <h2 id="contract-heading">Assertion contract</h2>
-          <span className="section-note">Exact behaviour, exact strings</span>
-        </div>
-        <div className="table-wrap">
-          <table className="table">
-            <caption className="visually-hidden">
-              Validation rules and the exact error messages the form renders
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Field</th>
-                <th scope="col">Rule</th>
-                <th scope="col">Error message</th>
-                <th scope="col">Error test id</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Name</td>
-                <td>Required, 2 to 40 characters after trimming</td>
-                <td>Enter your name. / Name must be at least 2 characters.</td>
-                <td className="mono">error-name</td>
-              </tr>
-              <tr>
-                <td>Email</td>
-                <td>Required, valid address, 120 characters or fewer</td>
-                <td>Enter an email address. / Enter a valid email address, such as name@example.com.</td>
-                <td className="mono">error-email</td>
-              </tr>
-              <tr>
-                <td>Message</td>
-                <td>Required, 10 to 400 characters after trimming</td>
-                <td>Enter a message. / Message must be at least 10 characters.</td>
-                <td className="mono">error-message</td>
-              </tr>
-              <tr>
-                <td>Terms</td>
-                <td>Must be checked</td>
-                <td>Accept the terms to submit the form.</td>
-                <td className="mono">error-acceptTerms</td>
-              </tr>
-              <tr>
-                <td>All fields</td>
-                <td>Errors clear on the next valid edit after a failed submit</td>
-                <td>Rendered by the app, never by the browser (noValidate)</td>
-                <td className="mono">aria-invalid</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="challenges-heading">
-        <div className="section-head">
-          <h2 id="challenges-heading">Practice challenges</h2>
-          <span className="section-note">{FORMS_CHALLENGES.length} tasks, hints included</span>
-        </div>
-        <ul className="challenge-list">
-          {FORMS_CHALLENGES.map((challenge) => (
-            <li key={challenge.id}>
-              <details className="challenge" data-testid={`challenge-${challenge.id}`}>
-                <summary>
-                  <span className="tag">{challenge.skill}</span>
-                  <span className="difficulty">{challenge.difficulty}</span>
-                  <span className="challenge-title">{challenge.title}</span>
-                </summary>
-                <div className="challenge-body">
-                  <p>{challenge.hint}</p>
-                </div>
-              </details>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </>
+    </ModulePage>
   )
 }

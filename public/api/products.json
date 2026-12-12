@@ -1,0 +1,33 @@
+{
+  "products": [
+    {
+      "sku": "SKU-0001",
+      "name": "Compact Keyboard",
+      "category": "Hardware",
+      "price": 89,
+      "stock": 42
+    },
+    {
+      "sku": "SKU-0002",
+      "name": "Rugged Docking Station",
+      "category": "Hardware",
+      "price": 149,
+      "stock": 8
+    },
+    {
+      "sku": "SKU-0003",
+      "name": "Modular Monitor Arm",
+      "category": "Accessories",
+      "price": 64,
+      "stock": 0
+    },
+    {
+      "sku": "SKU-0004",
+      "name": "Test Runner Licence",
+      "category": "Software",
+      "price": 299,
+      "stock": 117
+    }
+  ],
+  "count": 4
+}

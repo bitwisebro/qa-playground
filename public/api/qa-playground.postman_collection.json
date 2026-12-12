@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "QA Playground fixtures",
+    "description": "Read only fixture endpoints published with the static site. Import this collection and run it against https://bitwisebro.github.io/qa-playground/api/ or a local preview.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://bitwisebro.github.io/qa-playground/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "List users",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "{{baseUrl}}/users.json",
+          "host": ["{{baseUrl}}"],
+          "path": ["users.json"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('five users', () => pm.expect(pm.response.json().users).to.have.length(5));",
+              "pm.test('shape of the first user', () => {",
+              "  const user = pm.response.json().users[0];",
+              "  pm.expect(user).to.have.all.keys('id', 'name', 'email', 'role');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List products",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "{{baseUrl}}/products.json",
+          "host": ["{{baseUrl}}"],
+          "path": ["products.json"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('four products', () => pm.expect(pm.response.json().products).to.have.length(4));",
+              "pm.test('first sku', () => pm.expect(pm.response.json().products[0].sku).to.eql('SKU-0001'));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -3,7 +3,23 @@ import type { Page } from '@playwright/test'
 /** Route relative to the app root. baseURL already ends with /qa-playground/. */
 export const ROUTES = {
   hub: './',
+  challenges: 'challenges',
   forms: 'modules/forms',
+  auth: 'modules/auth',
+  account: 'modules/auth/account',
+  tables: 'modules/tables',
+  locators: 'modules/locators',
+  async: 'modules/async',
+  elements: 'modules/elements',
+  frames: 'modules/frames',
+  crud: 'modules/crud',
+  dragDrop: 'modules/drag-drop',
+  files: 'modules/files',
+  api: 'modules/api',
+  a11y: 'modules/a11y',
+  responsive: 'modules/responsive',
+  network: 'modules/network',
+  bugZone: 'modules/bug-zone',
   about: 'about',
 } as const
 

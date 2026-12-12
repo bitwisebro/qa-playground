@@ -7,7 +7,7 @@ import { listDataKeys, readDataSnapshot, type DataSnapshotEntry } from './storag
  *   await page.evaluate(() => window.qa.reset())
  * and get the list of keys that were removed.
  */
-export const QA_VERSION = 'p0'
+export const QA_VERSION = '1.0'
 
 export interface QaBridge {
   version: string

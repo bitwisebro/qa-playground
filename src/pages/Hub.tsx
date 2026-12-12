@@ -58,6 +58,9 @@ export function Hub() {
           <Link className="btn btn-primary" to="/modules/forms" data-testid="open-forms">
             Open Forms Lab
           </Link>
+          <Link className="btn btn-secondary" to="/challenges" data-testid="open-challenges">
+            Challenge hub
+          </Link>
           <a className="btn btn-secondary" href="#the-contract">
             Read the contract
           </a>
@@ -69,7 +72,7 @@ export function Hub() {
           <div className="section-head">
             <h2 id="modules-heading">Modules</h2>
             <span className="section-note">
-              {READY_COUNT} ready, {MODULES.length - READY_COUNT} planned
+              {READY_COUNT} modules, every one ready
             </span>
           </div>
 
@@ -91,20 +94,10 @@ export function Hub() {
                       data-testid={`module-${entry.slug}`}
                     >
                       <h4 className="module-title">
-                        {entry.path ? (
-                          <Link to={entry.path}>{entry.title}</Link>
-                        ) : (
-                          entry.title
-                        )}
+                        <Link to={entry.path}>{entry.title}</Link>
                       </h4>
                       <span className="module-status">
-                        <span
-                          className={
-                            entry.status === 'ready' ? 'badge badge-ready' : 'badge badge-planned'
-                          }
-                        >
-                          {entry.status === 'ready' ? 'Ready' : `Planned ${entry.phase}`}
-                        </span>
+                        <span className="badge badge-ready">Ready</span>
                       </span>
                       <p className="module-summary">{entry.summary}</p>
                       <div className="module-meta">
@@ -211,14 +204,13 @@ npm run test:e2e`}</code>
       <section className="section" aria-labelledby="status-heading">
         <div className="section-head">
           <h2 id="status-heading">Build status</h2>
-          <span className="section-note">Shipped in phases, reviewed between each</span>
+          <span className="section-note">Fifteen modules, all shipped</span>
         </div>
         <p className="prose">
-          P0 is the foundation: this shell, the reset, the design system, the Forms Lab
-          slice, the reference tests and the Pages pipeline. P1 adds Auth and Session and
-          the Tables Lab. P2 covers locators and timing. P3 covers data and integration.
-          P4 covers accessibility automation, responsive assertions, network interception
-          and the Bug Zone.
+          All planned phases are shipped: the shell and reset contract, forms and tables,
+          locators and timing, data and integration, then accessibility, responsive
+          assertions, network interception and the Bug Zone. Each module has its own
+          assertion contract and a reference Playwright spec in the repository.
         </p>
       </section>
     </>

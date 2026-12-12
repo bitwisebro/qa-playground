@@ -16,12 +16,14 @@ Before opening a pull request, confirm:
 
 ## Adding a module
 
-1. Add the entry to `src/content/modules.ts` with tier, status, phase, summary and skills. The overview reads from this file, so it is the only place a module needs to be registered for the index.
-2. Create `src/modules/<slug>/` with the page component, a `challenges.ts` holding at least eight tagged tasks, and any state helpers.
-3. Add the route in `src/App.tsx`.
-4. Publish an assertion contract on the page: what the module guarantees, the exact strings, and the test ids.
-5. Add reference tests in `tests/e2e/<slug>.spec.ts` covering the happy path, each validation branch, and one persistence behaviour.
-6. Run the suite and the screenshots.
+1. Add the entry to `src/content/modules.ts` with tier, path, summary and skills. The overview reads from this file, so it is the only place a module needs to be registered for the index.
+2. Add the challenge list to `src/content/challenges.ts`. Module files stay focused on the demo.
+3. Create `src/modules/<slug>/` with the page component, using `ModulePage` so the breadcrumb, heading and assertion contract match every other module. Keep any state helpers beside it.
+4. Add the route in `src/App.tsx`.
+5. Publish an assertion contract on the page: what the module guarantees, the exact strings, and the test ids.
+6. Add reference tests in `tests/e2e/<slug>.spec.ts` covering the happy path, each validation branch, and one persistence behaviour. Mark exactly one test per spec `@smoke`, because the live smoke workflow runs only that subset.
+7. If the page is clean, add it to the clean-route list in `tests/e2e/a11y.spec.ts`. The Accessibility Lab is the only exception.
+8. Run the suite and the screenshots.
 
 ## Conventions
 
@@ -31,7 +33,9 @@ Before opening a pull request, confirm:
 
 **Native dialogs.** Only the Web Elements module may call `alert`, `confirm` or `prompt`. Everywhere else, use in-page notices so specs do not need dialog handlers.
 
-**Defects.** Clean modules must stay clean. If you want to demonstrate a bug, it belongs in the Bug Zone and in the known defects catalogue.
+**Defects.** Clean modules must stay clean. If you want to demonstrate a bug, it belongs in the Bug Zone and in the known defects catalogue. Export it from `src/modules/bug-zone/defects.ts` so the page and the spec read the same list.
+
+**Network.** The deployed site is static. Fixtures live in `public/api/` and the only writable target is `scripts/mock-api.mjs`, bound to `127.0.0.1`. Do not add endpoints that imply the hosted site persists data.
 
 **Copy.** British or American spelling, consistently. No em dashes or en dashes in site content, no emoji, no invented testimonials, statistics or customer logos.
 

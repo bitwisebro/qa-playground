@@ -155,7 +155,7 @@ cy.get('[data-testid="error-email"]').should('have.text', 'Enter an email addres
 
 ## Accessibility checks
 
-The shell is expected to be clean under axe with the WCAG 2.2 AA rule set. The suite enforces this:
+Every page except the Accessibility Lab is expected to be clean under axe with the WCAG 2.2 AA rule set. The suite enforces this page by page:
 
 ```ts
 import AxeBuilder from '@axe-core/playwright'
@@ -167,7 +167,7 @@ const results = await new AxeBuilder({ page })
 expect(results.violations).toEqual([])
 ```
 
-The Accessibility Lab module, when it ships, is the one place allowed to fail these checks, and every defect there is labelled.
+The Accessibility Lab is the one place allowed to fail these checks. It ships exactly four labelled defects (`image-alt`, `label`, `link-name`, `button-name`), and its spec asserts that those four rules are the only violations. A fifth rule is a new defect, not a lesson.
 
 ## Common pitfalls
 
@@ -178,4 +178,44 @@ The Accessibility Lab module, when it ships, is the one place allowed to fail th
 
 ## API practice
 
-Not shipped yet. The API Lab arrives in P3 with fixture endpoints, documented contracts and a writable local mock server, because a static host cannot accept writes.
+The static site cannot accept writes, so API practice comes in two parts.
+
+Read-only fixtures are deployed with the site:
+
+| Endpoint | Shape |
+| --- | --- |
+| `GET api/users.json` | `{ users: [{ id, name, email, role }], count: 5 }` |
+| `GET api/products.json` | `{ products: [{ sku, name, category, price, stock }], count: 4 }` |
+
+`public/api/qa-playground.postman_collection.json` imports into Postman already pointed at the live fixtures, with assertions for both endpoints.
+
+The API Lab also includes a request explorer. It waits a declared 400 ms, then reports the status, the measured latency and the JSON body. On a static host there is no server to fail, so the 404 and 500 branches are generated in the browser and labelled `simulated: true`. Assert the body, not only the status.
+
+For real write practice, start the bundled mock:
+
+```bash
+npm run mock:api
+# GET  http://127.0.0.1:4010/users
+# POST http://127.0.0.1:4010/users
+# GET  http://127.0.0.1:4010/health
+```
+
+`POST /users` expects `{ "name": "...", "email": "..." }`. It replies `201` with the created record, `409` for a duplicate email, `422` for missing or invalid fields and `400` for malformed JSON. The process binds to `127.0.0.1` only and never leaves localhost.
+
+When testing the UI rather than a real service, prefer `page.route` interception. The Network and Errors module is built for it: intercept `**/api/users.json`, fulfil with a stub, abort it, or delay it, and assert what the page renders. The reference specs show all three approaches.
+
+## Known defects
+
+The Bug Zone catalogue exports `DEFECTS` from `src/modules/bug-zone/defects.ts`, with ids `QA-001` to `QA-012`. The page renders every entry with `data-defect-id`, so a spec can compare the rendered id set with the catalogue.
+
+Annotate a known defect with `test.fail()` and keep the correct expectation:
+
+```ts
+test('known defect: total ignores the discount', async ({ page }) => {
+  test.fail()
+  await page.goto('modules/bug-zone')
+  await expect(page.getByTestId('bug-total')).toHaveText('$180.00')
+})
+```
+
+A failure outside this catalogue is a regression. Clean modules are asserted to be clean.
