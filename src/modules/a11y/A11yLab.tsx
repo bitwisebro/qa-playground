@@ -5,7 +5,7 @@ const CONTRACT: ContractRow[] = [
   {
     subject: 'Clean pages',
     rule: 'Every module except this one has zero WCAG 2.2 AA violations under axe',
-    expected: 'The reference suite fails on a new violation anywhere else',
+    expected: 'A new violation on any other module breaks its axe assertion',
   },
   {
     subject: 'Listbox',

@@ -72,7 +72,7 @@ export function Hub() {
           <div className="section-head">
             <h2 id="modules-heading">Modules</h2>
             <span className="section-note">
-              {READY_COUNT} modules, every one ready
+              {READY_COUNT} modules
             </span>
           </div>
 
@@ -199,19 +199,6 @@ npm run test:e2e`}</code>
             </li>
           ))}
         </ol>
-      </section>
-
-      <section className="section" aria-labelledby="status-heading">
-        <div className="section-head">
-          <h2 id="status-heading">Build status</h2>
-          <span className="section-note">Fifteen modules, all shipped</span>
-        </div>
-        <p className="prose">
-          All planned phases are shipped: the shell and reset contract, forms and tables,
-          locators and timing, data and integration, then accessibility, responsive
-          assertions, network interception and the Bug Zone. Each module has its own
-          assertion contract and a reference Playwright spec in the repository.
-        </p>
       </section>
     </>
   )

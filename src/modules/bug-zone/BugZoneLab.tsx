@@ -97,9 +97,9 @@ export function BugZoneLab() {
             <dd className="mono">$180.00</dd>
           </dl>
           <p className="small muted">
-            The defect is the missing discount. The reference spec asserts the correct
-            total with <code>test.fail()</code>, so the suite stays green and the assertion
-            starts passing the day the defect is fixed.
+            The defect is the missing discount. A test can assert the correct total
+            with <code>test.fail()</code>: the annotation keeps the suite green while the
+            defect exists, and the assertion starts passing the day it is fixed.
           </p>
         </div>
       </section>

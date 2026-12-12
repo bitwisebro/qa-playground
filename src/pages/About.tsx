@@ -41,9 +41,7 @@ export function About() {
         <h2>Running it</h2>
         <p>
           Clone the repository, run <code>npm install</code> and{' '}
-          <code>npm run dev</code>. The reference Playwright suite is in{' '}
-          <code>tests/e2e</code> and runs with <code>npm run test:e2e</code> against a
-          production build.
+          <code>npm run dev</code> to work on it locally.
         </p>
 
         <h2>Source and licence</h2>
